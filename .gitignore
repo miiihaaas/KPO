@@ -206,3 +206,9 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/python,windows
+
+# Generisani PDF izvestaji -- od v0.061 idu u tempfile, ne u static/
+kpo/static/pdf_forms/
+
+# Claude Code lokalna podesavanja
+.claude/

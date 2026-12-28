@@ -1,5 +1,6 @@
 from datetime import date
 from dateutil.relativedelta import relativedelta
+import os
 from flask import Blueprint, g
 from flask import  render_template, url_for, flash, redirect, request, abort, send_file
 from sqlalchemy import func
@@ -29,10 +30,11 @@ def invoice_list():
             flash('Izabrani interval datuma ne sadrži fakture...', 'danger')
             return render_template('invoice_list.html', title='Fakture', invoices=invoices, data=data)
         else:
-            file_name = f'{current_user.user_company.companyname}.pdf'
-            create_invoice_report(start, end, filtered_invoices, file_name)
-            path = "static/pdf_forms/" + file_name
-            return send_file(path, as_attachment=True)
+            download_name = f'{current_user.user_company.companyname}.pdf'
+            tmp_path = create_invoice_report(start, end, filtered_invoices)
+            response = send_file(tmp_path, as_attachment=True, download_name=download_name)
+            os.unlink(tmp_path)
+            return response
     else:
         return render_template('invoice_list.html', title='Fakture', invoices=invoices, data=data)
 

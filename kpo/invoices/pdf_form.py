@@ -1,8 +1,10 @@
 from fpdf import FPDF
 import datetime
+import tempfile
+import os
 
 
-def create_invoice_report(start, end, filtered_invoices, file_name):
+def create_invoice_report(start, end, filtered_invoices):
     company_logo = "kpo/static/company_logos/" + filtered_invoices[0].invoice_company.company_logo
     company_name = filtered_invoices[0].invoice_company.companyname
     company_address = filtered_invoices[0].invoice_company.company_address + f" {filtered_invoices[0].invoice_company.company_address_number}"
@@ -75,5 +77,6 @@ def create_invoice_report(start, end, filtered_invoices, file_name):
 Potpis ovlašćenog lica:
 ____________________________''', border=False, align='R')
 
-    path = "kpo/static/pdf_forms/"
-    pdf.output(path + file_name)
+    tmp = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False)
+    pdf.output(tmp.name)
+    return tmp.name
